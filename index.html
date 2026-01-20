@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SotaramAFL</title>
+  <meta name="description" content="SotaramAFL — AFL list analysis, draft tools, and interactive footy apps." />
+
+  <style>
+    :root{
+      --bg: #070a08;
+      --panel: rgba(17, 24, 18, 0.82);
+      --panel2: rgba(17, 24, 18, 0.92);
+      --border: rgba(143, 240, 166, 0.16);
+      --text: #e9f2ea;
+      --muted: rgba(233, 242, 234, 0.78);
+      --muted2: rgba(233, 242, 234, 0.62);
+      --accent: #2ecc71;
+      --accent2: #8ff0a6;
+      --radius: 18px;
+      --radius2: 24px;
+      --shadow: 0 18px 60px rgba(0,0,0,0.45);
+      --max: 1040px;
+    }
+
+    *{ box-sizing: border-box; }
+    html, body{ height: 100%; }
+
+    /* Page fade-in (tasteful animation) */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    body{
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.65;
+
+      /* Fixed background image */
+      background-image: url("images/Background1.png");
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-color: var(--bg);
+    }
+
+    /* Lighter overlay so stadium background is more prominent */
+    body::before{
+      content:"";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(1200px 700px at 15% 0%, rgba(46,204,113,0.10), transparent 55%),
+        radial-gradient(1000px 700px at 85% 0%, rgba(143,240,166,0.06), transparent 55%),
+        linear-gradient(180deg, rgba(6,8,6,0.62) 0%, rgba(6,8,6,0.72) 45%, rgba(6,8,6,0.80) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 18px;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 520ms ease-out both;
+    }
+
+    a{ color: var(--accent2); text-decoration: none; }
+    a:hover{ text-decoration: underline; }
+    .small{ font-size: 13px; color: var(--muted2); }
+    .spacer{ height: 16px; }
+
+    header{
+      padding: 62px 0 26px;
+      text-align: center;
+    }
+
+    .hero{
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      backdrop-filter: blur(10px);
+    }
+
+    .brand{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Bigger header logo */
+    .logo{
+      width: 140px;
+      height: 140px;
+      border-radius: 30px;
+      border: 1px solid rgba(143,240,166,0.22);
+      background: rgba(255,255,255,0.05);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex: 0 0 auto;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.28);
+    }
+    .logo img{
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 14px;
+    }
+
+    h1{
+      margin: 0;
+      font-size: clamp(32px, 4.2vw, 48px);
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+    }
+
+    .tagline{
+      margin: 10px auto 0;
+      max-width: 76ch;
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+
+    .pillRow{
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .pill{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(233,242,234,0.12);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .dot{
+      width: 9px; height: 9px; border-radius: 50%;
+      background: rgba(46,204,113,0.95);
+      box-shadow: 0 0 0 4px rgba(46,204,113,0.12);
+    }
+
+    /* Social proof chips (D) */
+    .stats{
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      text-align: left;
+    }
+    .stat{
+      border: 1px solid rgba(143,240,166,0.14);
+      background: rgba(255,255,255,0.04);
+      border-radius: 16px;
+      padding: 12px 12px;
+      color: var(--muted);
+    }
+    .stat strong{
+      color: var(--text);
+      display:block;
+      margin-bottom: 2px;
+      letter-spacing: -0.01em;
+    }
+
+    /* Cards row */
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 22px 0 8px;
+      text-align: left;
+    }
+
+    /* UNIFORM CARD BORDER + hover animation (F) */
+    .card{
+      background: var(--panel2);
+      border: 1px solid rgba(143,240,166,0.16);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+      backdrop-filter: blur(10px);
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+    .card:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 14px 40px rgba(0,0,0,0.34);
+      border-color: rgba(143,240,166,0.22);
+    }
+
+    .card h3{ margin: 0 0 6px; font-size: 18px; letter-spacing: -0.01em; }
+    .card p{ margin: 0 0 12px; font-size: 14.5px; color: var(--muted); }
+
+    .btnRow{ display:flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 850;
+      border: 1px solid rgba(46,204,113,0.28);
+      background: linear-gradient(180deg, rgba(46,204,113,0.98), rgba(46,204,113,0.82));
+      color: #061007;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
+      box-shadow: 0 10px 22px rgba(46,204,113,0.12);
+    }
+    .btn:hover{
+      filter: brightness(1.03);
+      text-decoration: none;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(46,204,113,0.16);
+    }
+
+    .btn.secondary{
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      border: 1px solid rgba(143,240,166,0.34);
+      box-shadow: none;
+    }
+    .btn.secondary:hover{
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(143,240,166,0.48);
+      box-shadow: none;
+    }
+
+    main{ padding: 18px 0 48px; }
+
+    /* Prose formatting so text never becomes one giant slab */
+    .prose h2{
+      margin: 0 0 10px;
+      font-size: 22px;
+      letter-spacing: -0.01em;
+    }
+    .prose h3{
+      margin: 18px 0 8px;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .prose p{
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+    .prose ul{
+      margin: 8px 0 14px 18px;
+      padding: 0;
+      color: var(--muted);
+    }
+    .prose li{ margin: 6px 0; }
+
+    .callout{
+      margin: 14px 0 10px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(46,204,113,0.22);
+      background: rgba(46,204,113,0.07);
+      color: var(--muted);
+    }
+
+    /* About layout with image */
+    .aboutGrid{
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 10px;
+    }
+    @media (min-width: 860px){
+      .aboutGrid{ grid-template-columns: 1.1fr 0.9fr; align-items: start; }
+    }
+
+    .aboutImage{
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(143,240,166,0.16);
+      background: rgba(255,255,255,0.03);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    }
+    .aboutImage img{
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .caption{
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--muted2);
+      border-top: 1px solid rgba(143,240,166,0.12);
+      background: rgba(0,0,0,0.18);
+    }
+
+    /* Latest video embed (A) */
+    .embedWrap{
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(143,240,166,0.16);
+      background: rgba(0,0,0,0.35);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    }
+    .embedWrap iframe{
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Failsafe fallback video card */
+    .fallbackVideo{ margin-top: 12px; }
+    .fallbackThumb{
+      position: relative;
+      display: block;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(143,240,166,0.16);
+      background: rgba(0,0,0,0.35);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.30);
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+    .fallbackThumb:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 16px 44px rgba(0,0,0,0.38);
+      border-color: rgba(143,240,166,0.22);
+      text-decoration: none;
+    }
+    .fallbackThumb img{
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .playBadge{
+      position: absolute;
+      inset: auto auto 14px 14px;
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: rgba(0,0,0,0.55);
+      border: 1px solid rgba(143,240,166,0.22);
+      color: #e9f2ea;
+      font-size: 22px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+    .fallbackText{
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      margin-left: 66px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(0,0,0,0.45);
+      border: 1px solid rgba(233,242,234,0.10);
+      color: rgba(233,242,234,0.85);
+      font-size: 13px;
+    }
+
+    footer{
+      padding: 26px 0 34px;
+      border-top: 1px solid rgba(143,240,166,0.12);
+      margin-top: 28px;
+    }
+
+    code{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.95em;
+      color: rgba(233,242,234,0.85);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 2px 6px;
+      border-radius: 8px;
+    }
+
+    /* Reduced motion accessibility */
+    @media (prefers-reduced-motion: reduce){
+      .wrap{ animation: none; }
+      .card, .btn, .fallbackThumb{ transition: none; }
+      .card:hover, .btn:hover, .fallbackThumb:hover{ transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <div class="hero">
+        <div class="brand">
+          <div class="logo">
+            <img src="images/logo1.png" alt="SotaramAFL logo" />
+          </div>
+          <div style="text-align:left; min-width: 230px;">
+            <h1>SotaramAFL</h1>
+            <p class="tagline">AFL list analysis, draft tools, and interactive footy apps — built by a footy fan, for footy fans.</p>
+          </div>
+        </div>
+
+        <div class="pillRow" aria-hidden="true">
+          <span class="pill"><span class="dot"></span> Live tools & apps</span>
+          <span class="pill">Draft strategy</span>
+          <span class="pill">Best 23 & depth</span>
+        </div>
+
+        <!-- Social proof (D) -->
+        <div class="stats" aria-label="SotaramAFL highlights">
+          <div class="stat">
+            <strong>Built for the AFL community</strong>
+            Tools made to help fans explore list strategy, drafts, and depth.
+          </div>
+          <div class="stat">
+            <strong>Interactive tools</strong>
+            Mock drafts, list builds, and scenarios you can actually play with.
+          </div>
+          <div class="stat">
+            <strong>Fresh content</strong>
+            New videos & livestreams shared on YouTube regularly.
+          </div>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <h3>Mock Draft Simulator</h3>
+            <p>Run mock drafts, explore scenarios, and test list builds.</p>
+            <div class="btnRow">
+              <a class="btn" href="https://app.sotaramafl.com" target="_blank" rel="noreferrer">Open app →</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>List Analyzer</h3>
+            <p>Deep dive on club lists, depth, and future planning.</p>
+            <div class="btnRow">
+              <a class="btn" href="https://listanalyzer.sotaramafl.com" target="_blank" rel="noreferrer">Open app →</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>YouTube</h3>
+            <p>Videos, streams, and team-by-team breakdowns. Join the community.</p>
+            <div class="btnRow">
+              <a class="btn secondary" href="https://youtube.com/@SotaramAFL" target="_blank" rel="noreferrer">Go to channel ↗</a>
+            </div>
+            <p class="small" style="margin-top:10px;">New videos and livestreams regularly.</p>
+          </div>
+        </div>
+
+        <p class="small">Background image: <code>images/Background1.png</code> • About image: <code>images/BuilderAndProgrammer.png</code></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- Latest video (A) with failsafes -->
+    <section class="card prose">
+      <h2>Latest Video</h2>
+      <p>Catch the most recent upload — then jump into the apps and test the scenarios yourself.</p>
+
+      <div class="embedWrap">
+        <!-- Try normal embed first (more compatible than nocookie in some setups) -->
+        <iframe
+          src="https://www.youtube.com/embed/bQ5qclhpVd8?rel=0&modestbranding=1"
+          title="SotaramAFL latest video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="origin-when-cross-origin"
+        ></iframe>
+      </div>
+
+      <!-- Always-visible fallback thumbnail link (works even if iframe is blocked) -->
+      <div class="fallbackVideo">
+        <a class="fallbackThumb" href="https://www.youtube.com/watch?v=bQ5qclhpVd8" target="_blank" rel="noreferrer">
+          <img src="https://i.ytimg.com/vi/bQ5qclhpVd8/hqdefault.jpg" alt="Watch the latest SotaramAFL video on YouTube" loading="lazy" />
+          <span class="playBadge">▶</span>
+          <span class="fallbackText">If the player doesn’t load, click to watch on YouTube ↗</span>
+        </a>
+      </div>
+
+      <p class="small" style="margin-top:10px;">
+        To update this: replace <code>bQ5qclhpVd8</code> in both the embed and the thumbnail/watch links.
+      </p>
+    </section>
+
+    <div class="spacer"></div>
+
+    <section class="card prose">
+      <h2>About</h2>
+      <p>SotaramAFL is built for footy fans who love list strategy, draft night chaos, and getting into the weeds of best-23 and depth. This hub links to the tools and videos.</p>
+
+      <div class="aboutGrid">
+        <div>
+          <h3>🏉 About Me</h3>
+          <p><strong>From Worksite to Website — Building Tools for Footy Fans Everywhere</strong></p>
+          <p>Hi, I’m Adam, the creator of SotaramAFL — a lifelong AFL fan, a construction professional by trade, and a self-taught coder who couldn’t stop thinking about how AFL list managers actually make their draft-day decisions.</p>
+
+          <p>During the day, I’m working in the construction and project world — managing sites, solving problems, planning works, and keeping complex projects moving.</p>
+          <p>At night (and often way too late), I’m coding tools, breaking code, fixing code, and building something I wish existed years ago.</p>
+
+          <div class="callout">
+            <strong>A real, accurate, dynamic AFL Draft simulator.</strong>
+            <div class="small" style="margin-top:6px;">Not a big tech company — just a bloke building tools I wish existed years ago.</div>
+          </div>
+
+          <h3>🧰 Why I Built This</h3>
+          <p>For years, I watched the AFL Draft and thought:</p>
+          <p><em>“There has to be a better way to visualise this. Fans should be able to see the points, the bid-matching, the club deficits… all in real time.”</em></p>
+
+          <p>What started as a simple spreadsheet became a full mock draft simulator with:</p>
+          <ul>
+            <li>Live pick points</li>
+            <li>Real bid-matching logic</li>
+            <li>Accurate club deficits and adjustments</li>
+            <li>Future picks and trade scenarios</li>
+            <li>Club strategies, player pools, and community mock drafts</li>
+          </ul>
+
+          <h3>🚀 What’s Next</h3>
+          <ul>
+            <li>More advanced draft simulations + better points visualisation</li>
+            <li>Improved UI and more analytics</li>
+            <li>Team needs, depth charts, and new community-requested features</li>
+            <li>More content + live coverage via YouTube</li>
+          </ul>
+
+          <p><strong>Thank you for being here.</strong> If you’ve got feedback or ideas, I’d love to hear them.</p>
+          <p><strong>– Adam</strong><br><span class="small">Creator of SotaramAFL</span></p>
+        </div>
+
+        <div class="aboutImage">
+          <img src="images/BuilderAndProgrammer.png" alt="Construction worker and programmer representing worksite-to-website story" />
+          <div class="caption">Worksite ➜ Website • Building tools for footy fans</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="spacer"></div>
+
+    <section class="card prose">
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:sotaramyt@gmail.com">sotaramyt@gmail.com</a></p>
+      <p class="small">Feedback, collaborations, or a footy chat — send it through anytime.</p>
+    </section>
+
+    <div class="spacer"></div>
+
+    <section class="card prose">
+      <h2>Content Use &amp; Protection</h2>
+
+      <h3>📘 SotaramAFL – Content Use &amp; Protection Policy</h3>
+      <p>SotaramAFL has been built with a huge amount of time, effort, research, and passion. This policy exists to protect both SotaramAFL apps and the work behind them, while keeping things friendly and community-first.</p>
+
+      <h3>🧩 Covered Projects</h3>
+      <p>This policy applies to all SotaramAFL apps and tools, including (but not limited to):</p>
+      <ul>
+        <li><strong>SotaramAFL Mock Draft Simulator</strong> (draft board, bids, points, trades, outcomes, exports, etc.)</li>
+        <li><strong>SotaramAFL List Analyzer / List Depth App</strong> (best 23 builds, depth charts, positional setups, list composition insights, roster profiles, exports, etc.)</li>
+      </ul>
+
+      <h3>🛡️ Copyright &amp; Ownership</h3>
+      <p>All elements of the SotaramAFL apps — including design, layout, branding, visual identity, databases/data structures, formulas, logic systems, outputs, and unique workflows — are protected by copyright.</p>
+      <p>This means the apps (and the systems behind them) can’t be copied, republished, repackaged, cloned, or presented as someone else’s work.</p>
+
+      <p>This includes attempts to recreate:</p>
+      <ul>
+        <li>Draft logic, bid/points matching, and trade mechanisms</li>
+        <li>List building methods, depth-chart systems, positional frameworks, roster profiling logic</li>
+        <li>UI layouts, component styling, branding elements, and unique app features</li>
+        <li>Exported/generated outputs presented as standalone content without permission</li>
+      </ul>
+
+      <h3>🎥 Streaming, Recording &amp; Video Content</h3>
+      <p>You’re very welcome to enjoy the apps privately — but if you’d like to stream, record, or feature either app in a YouTube video, TikTok, Twitch stream, livestream watchalong, or any public broadcast, please get in touch first.</p>
+
+      <p>This includes:</p>
+      <ul>
+        <li>Showing the interface in a video</li>
+        <li>Using the simulator or list tools in a livestream</li>
+        <li>Uploading screenshots or screen recordings</li>
+        <li>Publishing draft results, trade outcomes, list builds, depth charts, or generated outputs directly from the apps</li>
+        <li>Using the apps while commentating over them publicly</li>
+      </ul>
+
+      <div class="callout">
+        <strong>To request permission:</strong><br>
+        Email: <a href="mailto:sotaramyt@gmail.com">sotaramyt@gmail.com</a><br>
+        <span class="small">I’m friendly — I just appreciate being asked first.</span>
+      </div>
+
+      <h3>📱 Mobile App Development Notice</h3>
+      <p>A full mobile version (iOS &amp; Android) of SotaramAFL tools is part of the official roadmap (including both draft and list-related functionality).</p>
+      <p>Any third-party mobile applications or tools that mimic the SotaramAFL brand, design style, draft logic, list systems, features, or outputs are not authorised.</p>
+      <p>If a mobile version isn’t announced directly through the SotaramAFL YouTube channel or sotaramafl.com, then it isn’t official.</p>
+
+      <h3>🔐 Use of Branding &amp; Visual Identity</h3>
+      <p>The SotaramAFL name, logo, graphics, and colour identity belong to this project and can’t be used in other apps, videos, promotional materials, or websites without permission.</p>
+      <p>If you ever want to collaborate or feature the branding properly, reach out — I’m always open to conversations with creators.</p>
+
+      <h3>⚠️ Enforcement</h3>
+      <p>In cases where the apps, branding, or generated outputs are used without permission, SotaramAFL may issue:</p>
+      <ul>
+        <li>Copyright claims</li>
+        <li>Takedown requests</li>
+        <li>DMCA notices</li>
+        <li>Removal requests on platforms like YouTube, TikTok, Twitch, Instagram, and others</li>
+      </ul>
+
+      <h3>🙏 Thank You</h3>
+      <p>Thank you for respecting the effort that goes into building SotaramAFL and for supporting ongoing growth.</p>
+      <p>If you have questions or want permission to feature either app, email anytime: <a href="mailto:sotaramyt@gmail.com">sotaramyt@gmail.com</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap small">
+      © <span id="y"></span> SotaramAFL • sotaramafl.com
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
