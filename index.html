@@ -6,6 +6,10 @@
   <title>SotaramAFL</title>
   <meta name="description" content="SotaramAFL — AFL list analysis, draft tools, and interactive footy apps." />
 
+  <!-- Google AdSense (global script) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3832736360206282"
+    crossorigin="anonymous"></script>
+
   <style>
     :root{
       --bg: #070a08;
@@ -25,8 +29,8 @@
 
     *{ box-sizing: border-box; }
     html, body{ height: 100%; }
+    html{ scroll-behavior: smooth; } /* anchor auto-scroll */
 
-    /* Page fade-in (tasteful animation) */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(10px); }
       to   { opacity: 1; transform: translateY(0); }
@@ -38,7 +42,6 @@
       color: var(--text);
       line-height: 1.65;
 
-      /* Fixed background image */
       background-image: url("images/Background1.png");
       background-size: cover;
       background-position: center top;
@@ -47,7 +50,6 @@
       background-color: var(--bg);
     }
 
-    /* Lighter overlay so stadium background is more prominent */
     body::before{
       content:"";
       position: fixed;
@@ -96,7 +98,6 @@
       flex-wrap: wrap;
     }
 
-    /* Bigger header logo */
     .logo{
       width: 140px;
       height: 140px;
@@ -156,9 +157,44 @@
       box-shadow: 0 0 0 4px rgba(46,204,113,0.12);
     }
 
-    /* Social proof chips (D) */
-    .stats{
+    /* NEW: top section nav buttons */
+    .topNav{
       margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .navBtn{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(143,240,166,0.22);
+      background: rgba(0,0,0,0.18);
+      color: rgba(233,242,234,0.88);
+      font-weight: 750;
+      font-size: 13px;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+      backdrop-filter: blur(10px);
+    }
+    .navBtn:hover{
+      text-decoration: none;
+      transform: translateY(-1px);
+      background: rgba(0,0,0,0.24);
+      border-color: rgba(143,240,166,0.34);
+    }
+    .navBtn:focus{
+      outline: 2px solid rgba(46,204,113,0.35);
+      outline-offset: 2px;
+    }
+
+    .stats{
+      margin-top: 18px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 10px;
@@ -178,7 +214,390 @@
       letter-spacing: -0.01em;
     }
 
-    /* Cards row */
+    .newsShowcase{
+      position: relative;
+      isolation: isolate;
+      margin-top: 22px;
+      padding: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(143,240,166,0.2);
+      border-radius: 22px;
+      background:
+        radial-gradient(700px 260px at 4% 0%, rgba(46,204,113,0.14), transparent 58%),
+        radial-gradient(520px 240px at 100% 10%, rgba(143,240,166,0.08), transparent 62%),
+        linear-gradient(145deg, rgba(10,19,12,0.96), rgba(7,11,8,0.94));
+      box-shadow: 0 20px 54px rgba(0,0,0,0.34);
+      text-align: left;
+    }
+    .newsShowcase::before{
+      content:"";
+      position:absolute;
+      inset:0 0 auto 0;
+      height:1px;
+      background: linear-gradient(90deg, transparent, rgba(143,240,166,0.62), transparent);
+      pointer-events:none;
+    }
+    .newsHeader{
+      position:relative;
+      z-index:2;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:18px;
+      margin-bottom:14px;
+    }
+    .newsKicker{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      margin-bottom:3px;
+      color:#8ff0a6;
+      font-size:11px;
+      font-weight:900;
+      letter-spacing:0.13em;
+      text-transform:uppercase;
+    }
+    .newsKicker::before{
+      content:"";
+      width:7px;
+      height:7px;
+      border-radius:50%;
+      background:#42df7d;
+      box-shadow:0 0 0 5px rgba(66,223,125,0.12);
+    }
+    .newsHeader h2{
+      margin:0 0 4px;
+      font-size:clamp(22px, 3vw, 31px);
+      line-height:1.08;
+      letter-spacing:-0.035em;
+    }
+    .newsHeader p{
+      max-width:60ch;
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .newsHeaderActions{
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      gap:8px;
+      flex-wrap:wrap;
+      flex:0 0 auto;
+    }
+    .newsAutoBadge{
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      padding:8px 10px;
+      border:1px solid rgba(143,240,166,0.2);
+      border-radius:999px;
+      background:rgba(0,0,0,0.22);
+      color:rgba(233,242,234,0.78);
+      font-size:11px;
+      font-weight:800;
+    }
+    .newsAutoBadge span{
+      width:7px;
+      height:7px;
+      border-radius:50%;
+      background:#42df7d;
+      box-shadow:0 0 12px rgba(66,223,125,0.82);
+      animation:newsPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes newsPulse{
+      0%,100%{ opacity:0.58; transform:scale(0.92); }
+      50%{ opacity:1; transform:scale(1.1); }
+    }
+    .newsControlGroup{
+      display:flex;
+      align-items:center;
+      padding:3px;
+      border:1px solid rgba(233,242,234,0.1);
+      border-radius:11px;
+      background:rgba(0,0,0,0.24);
+    }
+    .newsControl{
+      min-width:36px;
+      height:32px;
+      padding:0 9px;
+      border:0;
+      border-radius:8px;
+      background:transparent;
+      color:rgba(233,242,234,0.68);
+      font:inherit;
+      font-size:11px;
+      font-weight:850;
+      cursor:pointer;
+      transition:background 150ms ease, color 150ms ease, transform 150ms ease;
+    }
+    .newsControl:hover{ color:var(--text); background:rgba(255,255,255,0.07); }
+    .newsControl.isActive{
+      color:#061007;
+      background:#75e99c;
+      box-shadow:0 5px 14px rgba(46,204,113,0.16);
+    }
+    .newsArrow{ font-size:17px; line-height:1; }
+    .newsShowcase.isVertical .newsArrowGroup{ display:none; }
+    .newsRail{
+      position:relative;
+      z-index:1;
+      display:flex;
+      gap:14px;
+      padding:2px 2px 10px;
+      overflow-x:auto;
+      overflow-y:hidden;
+      scroll-snap-type:x mandatory;
+      overscroll-behavior-inline:contain;
+      scrollbar-width:thin;
+      scrollbar-color:rgba(143,240,166,0.34) rgba(255,255,255,0.04);
+      scroll-behavior:smooth;
+    }
+    .newsRail > *{ flex:0 0 calc((100% - 14px) / 2); }
+    .newsRail::-webkit-scrollbar{ height:7px; width:7px; }
+    .newsRail::-webkit-scrollbar-track{ border-radius:999px; background:rgba(255,255,255,0.04); }
+    .newsRail::-webkit-scrollbar-thumb{ border-radius:999px; background:rgba(143,240,166,0.34); }
+    .newsRail.isVertical{
+      flex-direction:column;
+      max-height:520px;
+      padding-right:8px;
+      overflow-x:hidden;
+      overflow-y:auto;
+      scroll-snap-type:y proximity;
+    }
+    .newsRail.isVertical > *{ flex-basis:auto; }
+    .newsCard{
+      --team-primary:#121a14;
+      --team-secondary:#8ff0a6;
+      position:relative;
+      display:grid;
+      grid-template-columns:116px minmax(0,1fr);
+      min-height:210px;
+      overflow:hidden;
+      scroll-snap-align:start;
+      border:1px solid rgba(233,242,234,0.1);
+      border-radius:18px;
+      background:linear-gradient(135deg, color-mix(in srgb, var(--team-primary) 26%, rgba(17,24,18,0.97)), rgba(13,18,14,0.98) 52%);
+      box-shadow:0 10px 28px rgba(0,0,0,0.28);
+      transition:transform 170ms ease, border-color 170ms ease, box-shadow 170ms ease;
+    }
+    .newsCard::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius:inherit;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,0.05);
+      pointer-events:none;
+    }
+    .newsCard:hover{
+      transform:translateY(-2px);
+      border-color:rgba(143,240,166,0.24);
+      box-shadow:0 15px 38px rgba(0,0,0,0.34);
+    }
+    .newsJerseyPanel{
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:flex-start;
+      min-width:0;
+      padding:18px 9px 12px;
+      overflow:hidden;
+      border-right:1px solid rgba(233,242,234,0.08);
+      background:
+        radial-gradient(circle at 50% 43%, color-mix(in srgb, var(--team-secondary) 24%, transparent), transparent 52%),
+        linear-gradient(180deg, color-mix(in srgb, var(--team-primary) 25%, transparent), rgba(0,0,0,0.13));
+    }
+    .newsJerseyPanel::before{
+      content:"";
+      position:absolute;
+      top:8px;
+      left:50%;
+      width:112px;
+      height:112px;
+      border:1px solid color-mix(in srgb, var(--team-secondary) 17%, transparent);
+      border-radius:50%;
+      opacity:0.55;
+      transform:translateX(-50%);
+    }
+    .newsJerseyMount{
+      position:relative;
+      z-index:1;
+      width:70px;
+      height:90px;
+      flex:0 0 auto;
+      filter:drop-shadow(0 5px 7px rgba(0,0,0,0.4));
+    }
+    .newsJerseyMount > div{
+      width:70px;
+      height:90px;
+    }
+    .newsJerseyMount svg{
+      display:block;
+      width:70px;
+      height:90px;
+    }
+    .newsJersey{
+      position:relative;
+      z-index:1;
+      width:70px;
+      height:90px;
+      filter:drop-shadow(0 5px 7px rgba(0,0,0,0.4));
+    }
+    .newsPlayerName{
+      position:relative;
+      z-index:1;
+      max-width:98px;
+      margin-top:1px;
+      overflow:hidden;
+      color:var(--text);
+      font-size:11px;
+      font-weight:900;
+      text-align:center;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+    .newsCardBody{
+      display:flex;
+      min-width:0;
+      flex-direction:column;
+      padding:15px 16px 14px;
+    }
+    .newsMeta{
+      display:flex;
+      align-items:center;
+      gap:7px;
+      margin-bottom:8px;
+      color:var(--muted2);
+      font-size:10.5px;
+      line-height:1;
+    }
+    .newsMeta time{ margin-left:auto; white-space:nowrap; }
+    .newsCategory{
+      padding:5px 7px;
+      border:1px solid rgba(143,240,166,0.2);
+      border-radius:999px;
+      background:rgba(46,204,113,0.09);
+      color:#8ff0a6;
+      font-size:9.5px;
+      font-weight:900;
+      letter-spacing:0.04em;
+      text-transform:uppercase;
+    }
+    .newsCategory[data-category="injury"],
+    .newsCategory[data-category="tribunal"]{
+      border-color:rgba(255,119,119,0.24);
+      background:rgba(255,95,95,0.1);
+      color:#ff9b9b;
+    }
+    .newsCategory[data-category="contract"],
+    .newsCategory[data-category="trade"]{
+      border-color:rgba(102,174,255,0.24);
+      background:rgba(79,151,255,0.1);
+      color:#9bc8ff;
+    }
+    .newsCard h3{
+      margin:0 0 7px;
+      color:var(--text);
+      font-size:clamp(15px, 1.7vw, 18px);
+      line-height:1.2;
+      letter-spacing:-0.02em;
+    }
+    .newsCardBlurb{
+      display:-webkit-box;
+      margin:0 0 12px;
+      overflow:hidden;
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.48;
+      -webkit-box-orient:vertical;
+      -webkit-line-clamp:4;
+    }
+    .newsCardFooter{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:10px;
+      margin-top:auto;
+    }
+    .newsTeam{
+      min-width:0;
+      overflow:hidden;
+      color:var(--muted2);
+      font-size:10.5px;
+      font-weight:700;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+    .newsSource{
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+      flex:0 0 auto;
+      padding:6px 8px;
+      border:1px solid rgba(143,240,166,0.16);
+      border-radius:9px;
+      background:rgba(0,0,0,0.2);
+      color:#8ff0a6;
+      font-size:10px;
+      font-weight:850;
+    }
+    .newsSource:hover{
+      border-color:rgba(143,240,166,0.34);
+      background:rgba(46,204,113,0.08);
+      text-decoration:none;
+    }
+    .newsStatus{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      min-height:18px;
+      margin-top:7px;
+      color:var(--muted2);
+      font-size:10.5px;
+    }
+    .newsEmpty{
+      grid-column:1/-1;
+      display:grid;
+      min-height:190px;
+      place-items:center;
+      padding:24px;
+      border:1px dashed rgba(143,240,166,0.18);
+      border-radius:18px;
+      color:var(--muted);
+      text-align:center;
+    }
+    .newsSkeleton{
+      min-height:210px;
+      border:1px solid rgba(233,242,234,0.08);
+      border-radius:18px;
+      background:linear-gradient(105deg, transparent 34%, rgba(255,255,255,0.045) 48%, transparent 62%), rgba(255,255,255,0.025);
+      background-size:220% 100%;
+      animation:newsShimmer 1.5s linear infinite;
+    }
+    @keyframes newsShimmer{ to{ background-position-x:-220%; } }
+    @media (max-width: 800px){
+      .newsHeader{ flex-direction:column; }
+      .newsHeaderActions{ justify-content:flex-start; }
+      .newsRail > *{ flex-basis:88%; }
+    }
+    @media (max-width: 520px){
+      .newsShowcase{ margin-inline:-8px; padding:15px 12px; border-radius:18px; }
+      .newsAutoBadge{ display:none; }
+      .newsControl{ min-width:32px; padding:0 7px; }
+      .newsCard{ grid-template-columns:94px minmax(0,1fr); min-height:224px; }
+      .newsJerseyPanel{ padding:15px 5px 10px; }
+      .newsJerseyMount,
+      .newsJerseyMount > div,
+      .newsJerseyMount svg,
+      .newsJersey{ width:62px; height:80px; }
+      .newsCardBody{ padding:13px 12px 12px; }
+      .newsMeta{ flex-wrap:wrap; }
+      .newsMeta time{ margin-left:0; }
+      .newsTeam{ display:none; }
+    }
+
     .cards{
       display:grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -187,7 +606,42 @@
       text-align: left;
     }
 
-    /* UNIFORM CARD BORDER + hover animation (F) */
+    .appLauncher{
+      margin-top:24px;
+      text-align:left;
+    }
+    .appLauncherHeader{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:18px;
+      margin-bottom:12px;
+    }
+    .appLauncherKicker{
+      margin-bottom:4px;
+      color:#8ff0a6;
+      font-size:10px;
+      font-weight:900;
+      letter-spacing:0.13em;
+      text-transform:uppercase;
+    }
+    .appLauncher h2{
+      margin:0;
+      font-size:clamp(24px, 4vw, 34px);
+      letter-spacing:-0.035em;
+    }
+    .appLauncherHeader p{
+      max-width:420px;
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+      text-align:right;
+    }
+    .appCards{
+      grid-template-columns:repeat(5, minmax(0, 1fr));
+      margin:0;
+    }
+
     .card{
       background: var(--panel2);
       border: 1px solid rgba(143,240,166,0.16);
@@ -201,6 +655,135 @@
       transform: translateY(-2px);
       box-shadow: 0 14px 40px rgba(0,0,0,0.34);
       border-color: rgba(143,240,166,0.22);
+    }
+
+    .appCard{
+      position:relative;
+      display:flex;
+      min-height:196px;
+      flex-direction:column;
+      overflow:hidden;
+      padding:20px;
+      border-color:rgba(143,240,166,0.24);
+      background:
+        radial-gradient(280px 170px at 100% 0%, rgba(46,204,113,0.15), transparent 64%),
+        linear-gradient(145deg, rgba(20,31,22,0.98), rgba(11,17,12,0.96));
+    }
+    .appCard::before{
+      content:"";
+      position:absolute;
+      inset:0 0 auto;
+      height:2px;
+      background:linear-gradient(90deg, rgba(46,204,113,0.18), #8ff0a6, rgba(46,204,113,0.18));
+    }
+    .appCardMedia{
+      background:
+        radial-gradient(280px 170px at 100% 0%, rgba(143,240,166,0.08), transparent 64%),
+        linear-gradient(145deg, rgba(17,25,18,0.96), rgba(10,15,11,0.94));
+    }
+    .appCardGame{
+      background:
+        radial-gradient(260px 180px at 100% 0%, rgba(255,196,61,0.18), transparent 62%),
+        radial-gradient(220px 150px at 0% 100%, rgba(183,111,255,0.12), transparent 68%),
+        linear-gradient(145deg, rgba(24,30,20,0.98), rgba(12,17,12,0.96));
+    }
+    .appCardGame::before{
+      background:linear-gradient(90deg, rgba(46,204,113,0.2), #ffd36b, rgba(183,111,255,0.45));
+    }
+    .appCardCount{
+      background:
+        radial-gradient(240px 170px at 100% 0%, rgba(255,211,107,0.19), transparent 64%),
+        radial-gradient(220px 150px at 0% 100%, rgba(46,204,113,0.13), transparent 68%),
+        linear-gradient(145deg, rgba(23,31,20,0.98), rgba(10,17,11,0.96));
+    }
+    .appCardCount::before{
+      background:linear-gradient(90deg, rgba(46,204,113,0.22), #ffd36b, rgba(46,204,113,0.3));
+    }
+    .appCardCountMark{
+      position:absolute;
+      top:14px;
+      right:14px;
+      display:flex;
+      gap:4px;
+      opacity:0.8;
+      transform:rotate(3deg);
+    }
+    .appCardCountMark span{
+      display:grid;
+      width:25px;
+      height:25px;
+      place-items:center;
+      border:1px solid rgba(255,211,107,0.45);
+      border-radius:50%;
+      color:#ffe39a;
+      background:rgba(8,17,11,0.78);
+      box-shadow:0 6px 18px rgba(0,0,0,0.24);
+      font-size:11px;
+      font-weight:900;
+    }
+    .appCardGameMark{
+      position:absolute;
+      top:14px;
+      right:14px;
+      display:grid;
+      width:52px;
+      height:52px;
+      grid-template-columns:repeat(3, 1fr);
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.12);
+      border-radius:11px;
+      opacity:0.72;
+      transform:rotate(4deg);
+      box-shadow:0 8px 22px rgba(0,0,0,0.24);
+    }
+    .appCardGameMark span:nth-child(odd){ background:rgba(46,204,113,0.34); }
+    .appCardGameMark span:nth-child(even){ background:rgba(255,211,107,0.25); }
+    .appCardGameMark svg{
+      display:block;
+      width:100%;
+      height:100%;
+      padding:7px;
+      background:linear-gradient(145deg, rgba(255,211,107,0.11), rgba(183,111,255,0.08));
+    }
+    .appCardGameMark path{
+      fill:none;
+      stroke:#ffd36b;
+      stroke-width:5;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+    .appCardGameMark line{
+      stroke:rgba(143,240,166,0.65);
+      stroke-width:2;
+    }
+    .appCardBadge{
+      align-self:flex-start;
+      margin-bottom:18px;
+      padding:6px 8px;
+      border:1px solid rgba(143,240,166,0.2);
+      border-radius:999px;
+      background:rgba(46,204,113,0.08);
+      color:#8ff0a6;
+      font-size:9px;
+      font-weight:900;
+      letter-spacing:0.08em;
+      text-transform:uppercase;
+    }
+    .appCard h3{ font-size:21px; }
+    .appCard p{ line-height:1.45; }
+    .appCard .btnRow{ margin-top:auto; }
+    .appCard .btn{ width:100%; min-height:48px; }
+
+    @media (max-width:1000px){
+      .appCards{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width:800px){
+      .appLauncherHeader{ align-items:flex-start; flex-direction:column; }
+      .appLauncherHeader p{ text-align:left; }
+      .appCard{ min-height:178px; }
+    }
+    @media (max-width:600px){
+      .appCards{ grid-template-columns:1fr; }
     }
 
     .card h3{ margin: 0 0 6px; font-size: 18px; letter-spacing: -0.01em; }
@@ -245,7 +828,6 @@
 
     main{ padding: 18px 0 48px; }
 
-    /* Prose formatting so text never becomes one giant slab */
     .prose h2{
       margin: 0 0 10px;
       font-size: 22px;
@@ -276,7 +858,6 @@
       color: var(--muted);
     }
 
-    /* About layout with image */
     .aboutGrid{
       display: grid;
       grid-template-columns: 1fr;
@@ -307,7 +888,6 @@
       background: rgba(0,0,0,0.18);
     }
 
-    /* Latest video embed (A) */
     .embedWrap{
       position: relative;
       width: 100%;
@@ -326,55 +906,25 @@
       border: 0;
     }
 
-    /* Failsafe fallback video card */
-    .fallbackVideo{ margin-top: 12px; }
-    .fallbackThumb{
-      position: relative;
-      display: block;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid rgba(143,240,166,0.16);
-      background: rgba(0,0,0,0.35);
-      box-shadow: 0 12px 32px rgba(0,0,0,0.30);
-      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    /* Ad container tweaks */
+    .adCard{ padding: 14px; }
+    .adLabel{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 10px;
+      color: var(--muted2);
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
     }
-    .fallbackThumb:hover{
-      transform: translateY(-2px);
-      box-shadow: 0 16px 44px rgba(0,0,0,0.38);
-      border-color: rgba(143,240,166,0.22);
-      text-decoration: none;
-    }
-    .fallbackThumb img{
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    .playBadge{
-      position: absolute;
-      inset: auto auto 14px 14px;
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
-      display: grid;
-      place-items: center;
-      background: rgba(0,0,0,0.55);
-      border: 1px solid rgba(143,240,166,0.22);
-      color: #e9f2ea;
-      font-size: 22px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
-    }
-    .fallbackText{
-      position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 14px;
-      margin-left: 66px;
-      padding: 10px 12px;
+    .adInner{
       border-radius: 14px;
-      background: rgba(0,0,0,0.45);
-      border: 1px solid rgba(233,242,234,0.10);
-      color: rgba(233,242,234,0.85);
-      font-size: 13px;
+      overflow: hidden;
+      border: 1px solid rgba(233,242,234,0.08);
+      background: rgba(0,0,0,0.22);
+      padding: 10px;
     }
 
     footer{
@@ -393,13 +943,23 @@
       border-radius: 8px;
     }
 
-    /* Reduced motion accessibility */
     @media (prefers-reduced-motion: reduce){
+      html{ scroll-behavior: auto; }
       .wrap{ animation: none; }
-      .card, .btn, .fallbackThumb{ transition: none; }
-      .card:hover, .btn:hover, .fallbackThumb:hover{ transform: none; }
+      .card, .btn, .navBtn{ transition: none; }
+      .card:hover, .btn:hover, .navBtn:hover{ transform: none; }
+      .newsAutoBadge span, .newsSkeleton{ animation:none; }
+      .newsRail{ scroll-behavior:auto; }
+      .newsCard{ transition:none; }
+      .newsCard:hover{ transform:none; }
     }
   </style>
+
+  <script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+
 </head>
 
 <body>
@@ -422,7 +982,108 @@
           <span class="pill">Best 23 & depth</span>
         </div>
 
-        <!-- Social proof (D) -->
+        <!-- NEW: quick-scroll buttons -->
+        <nav class="topNav" aria-label="Page sections">
+          <a class="navBtn" href="#apps">Apps ↓</a>
+          <a class="navBtn" href="#news">AFL News ↓</a>
+          <a class="navBtn" href="#about">About ↓</a>
+          <a class="navBtn" href="#contact">Contact ↓</a>
+          <a class="navBtn" href="#protection">Content use &amp; protection ↓</a>
+        </nav>
+
+        <section class="appLauncher" id="apps" aria-labelledby="appsTitle">
+          <div class="appLauncherHeader">
+            <div>
+              <div class="appLauncherKicker">SotaramAFL tools</div>
+              <h2 id="appsTitle">Jump into the apps</h2>
+            </div>
+            <p>Build a draft, break down a list, explore a match, or call the Brownlow count.</p>
+          </div>
+
+          <div class="cards appCards">
+            <div class="card appCard">
+              <span class="appCardBadge">Draft tool</span>
+              <h3>Mock Draft Simulator</h3>
+              <p>Run mock drafts, explore scenarios, and test list builds.</p>
+              <div class="btnRow">
+                <a class="btn" href="https://app.sotaramafl.com" target="_blank" rel="noreferrer">Open Mock Draft →</a>
+              </div>
+            </div>
+
+            <div class="card appCard">
+              <span class="appCardBadge">List management</span>
+              <h3>List Analyzer</h3>
+              <p>Deep dive on club lists, depth, and future planning.</p>
+              <div class="btnRow">
+                <a class="btn" href="https://listanalyzer.sotaramafl.com" target="_blank" rel="noreferrer">Open List Analyzer →</a>
+              </div>
+            </div>
+
+            <div class="card appCard appCardMedia">
+              <span class="appCardBadge">Video & analysis</span>
+              <h3>YouTube</h3>
+              <p>Videos, streams, and team-by-team breakdowns. Join the community.</p>
+              <div class="btnRow">
+                <a class="btn secondary" href="https://youtube.com/@SotaramAFL" target="_blank" rel="noreferrer">Go to channel ↗</a>
+              </div>
+            </div>
+
+            <div class='card appCard appCardGame'>
+              <div class='appCardGameMark' aria-hidden='true'>
+                <svg viewBox='0 0 48 48'>
+                  <line x1='4' y1='40' x2='44' y2='40'></line>
+                  <path d='M4 32 C10 8, 17 42, 24 23 S36 8, 44 17'></path>
+                </svg>
+              </div>
+              <span class='appCardBadge'>Match explorer</span>
+              <h3>Worms &amp; Ladders</h3>
+              <p>Explore AFL score worms, historical ladders, matchup trends, and player scoring indicators.</p>
+              <div class='btnRow'>
+                <a class='btn' href='https://worms-app.vercel.app' target='_blank' rel='noreferrer'>Open Worms &amp; Ladders &rarr;</a>
+              </div>
+            </div>
+            <div class="card appCard appCardCount">
+              <div class="appCardCountMark" aria-hidden="true"><span>3</span><span>2</span><span>1</span></div>
+              <span class="appCardBadge">Brownlow predictor</span>
+              <h3>Call the Count</h3>
+              <p>Call every game 3&ndash;2&ndash;1 with stats-led probabilities, expert evidence, and your own saved Brownlow count.</p>
+              <div class="btnRow">
+                <a class="btn" href="https://brownlow-predictor.onrender.com" target="_blank" rel="noreferrer">Open Call the Count &rarr;</a>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <section class="newsShowcase" id="news" aria-labelledby="newsTitle">
+          <div class="newsHeader">
+            <div>
+              <div class="newsKicker">SotaramAFL news wire</div>
+              <h2 id="newsTitle">Around the league</h2>
+              <p>Quick, player-focused AFL updates with the original reporting always one tap away.</p>
+            </div>
+            <div class="newsHeaderActions">
+              <div class="newsAutoBadge"><span aria-hidden="true"></span> Auto-updating</div>
+              <div class="newsControlGroup newsArrowGroup" aria-label="Move through AFL news">
+                <button class="newsControl newsArrow" id="newsPrev" type="button" aria-label="Previous stories">‹</button>
+                <button class="newsControl newsArrow" id="newsNext" type="button" aria-label="Next stories">›</button>
+              </div>
+              <div class="newsControlGroup" aria-label="Choose news scroll direction">
+                <button class="newsControl isActive" id="newsHorizontal" type="button" aria-pressed="true">Sideways</button>
+                <button class="newsControl" id="newsVertical" type="button" aria-pressed="false">Stacked</button>
+              </div>
+            </div>
+          </div>
+          <div class="newsRail" id="newsRail" aria-live="polite" aria-busy="true">
+            <div class="newsSkeleton" aria-hidden="true"></div>
+            <div class="newsSkeleton" aria-hidden="true"></div>
+          </div>
+          <div class="newsStatus">
+            <span id="newsStatusText">Connecting to the AFL news wire…</span>
+            <span>Brief summaries · attributed sources</span>
+          </div>
+        </section>
+
         <div class="stats" aria-label="SotaramAFL highlights">
           <div class="stat">
             <strong>Built for the AFL community</strong>
@@ -438,49 +1099,42 @@
           </div>
         </div>
 
-        <div class="cards">
-          <div class="card">
-            <h3>Mock Draft Simulator</h3>
-            <p>Run mock drafts, explore scenarios, and test list builds.</p>
-            <div class="btnRow">
-              <a class="btn" href="https://app.sotaramafl.com" target="_blank" rel="noreferrer">Open app →</a>
-            </div>
-          </div>
-
-          <div class="card">
-            <h3>List Analyzer</h3>
-            <p>Deep dive on club lists, depth, and future planning.</p>
-            <div class="btnRow">
-              <a class="btn" href="https://listanalyzer.sotaramafl.com" target="_blank" rel="noreferrer">Open app →</a>
-            </div>
-          </div>
-
-          <div class="card">
-            <h3>YouTube</h3>
-            <p>Videos, streams, and team-by-team breakdowns. Join the community.</p>
-            <div class="btnRow">
-              <a class="btn secondary" href="https://youtube.com/@SotaramAFL" target="_blank" rel="noreferrer">Go to channel ↗</a>
-            </div>
-            <p class="small" style="margin-top:10px;">New videos and livestreams regularly.</p>
-          </div>
-        </div>
-
-        <p class="small">Background image: <code>images/Background1.png</code> • About image: <code>images/BuilderAndProgrammer.png</code></p>
       </div>
     </div>
   </header>
 
   <main class="wrap">
 
-    <!-- Latest video (A) with failsafes -->
-    <section class="card prose">
+    <!-- Ad placement: BETWEEN hero and latest video -->
+    <section class="card prose adCard" aria-label="Advertisement">
+      <div class="adLabel">
+        <span>Advertisement</span>
+        <span class="small" style="margin:0;">Helps support SotaramAFL</span>
+      </div>
+
+      <div class="adInner">
+        <ins class="adsbygoogle"
+          style="display:block"
+          data-ad-client="ca-pub-3832736360206282"
+          data-ad-slot="3329987175"
+          data-ad-format="auto"
+          data-full-width-responsive="true"></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </div>
+    </section>
+
+    <div class="spacer"></div>
+
+    <!-- Latest video (single embed only) -->
+    <section class="card prose" id="latest">
       <h2>Latest Video</h2>
       <p>Catch the most recent upload — then jump into the apps and test the scenarios yourself.</p>
 
       <div class="embedWrap">
-        <!-- Try normal embed first (more compatible than nocookie in some setups) -->
         <iframe
-          src="https://www.youtube.com/embed/bQ5qclhpVd8?rel=0&modestbranding=1"
+          src="https://www.youtube.com/embed/AGNg6xeBeEQ?rel=0&modestbranding=1"
           title="SotaramAFL latest video"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowfullscreen
@@ -488,24 +1142,11 @@
           referrerpolicy="origin-when-cross-origin"
         ></iframe>
       </div>
-
-      <!-- Always-visible fallback thumbnail link (works even if iframe is blocked) -->
-      <div class="fallbackVideo">
-        <a class="fallbackThumb" href="https://www.youtube.com/watch?v=bQ5qclhpVd8" target="_blank" rel="noreferrer">
-          <img src="https://i.ytimg.com/vi/bQ5qclhpVd8/hqdefault.jpg" alt="Watch the latest SotaramAFL video on YouTube" loading="lazy" />
-          <span class="playBadge">▶</span>
-          <span class="fallbackText">If the player doesn’t load, click to watch on YouTube ↗</span>
-        </a>
-      </div>
-
-      <p class="small" style="margin-top:10px;">
-        To update this: replace <code>bQ5qclhpVd8</code> in both the embed and the thumbnail/watch links.
-      </p>
     </section>
 
     <div class="spacer"></div>
 
-    <section class="card prose">
+    <section class="card prose" id="about">
       <h2>About</h2>
       <p>SotaramAFL is built for footy fans who love list strategy, draft night chaos, and getting into the weeds of best-23 and depth. This hub links to the tools and videos.</p>
 
@@ -557,7 +1198,7 @@
 
     <div class="spacer"></div>
 
-    <section class="card prose">
+    <section class="card prose" id="contact">
       <h2>Contact</h2>
       <p>Email: <a href="mailto:sotaramyt@gmail.com">sotaramyt@gmail.com</a></p>
       <p class="small">Feedback, collaborations, or a footy chat — send it through anytime.</p>
@@ -565,7 +1206,7 @@
 
     <div class="spacer"></div>
 
-    <section class="card prose">
+    <section class="card prose" id="protection">
       <h2>Content Use &amp; Protection</h2>
 
       <h3>📘 SotaramAFL – Content Use &amp; Protection Policy</h3>
@@ -576,6 +1217,7 @@
       <ul>
         <li><strong>SotaramAFL Mock Draft Simulator</strong> (draft board, bids, points, trades, outcomes, exports, etc.)</li>
         <li><strong>SotaramAFL List Analyzer / List Depth App</strong> (best 23 builds, depth charts, positional setups, list composition insights, roster profiles, exports, etc.)</li>
+        <li><strong>SotaramAFL Worms and Ladders</strong> (score-worm explorer, historical ladder views, matchup tools, and data visualisations)</li>
       </ul>
 
       <h3>🛡️ Copyright &amp; Ownership</h3>
@@ -635,12 +1277,16 @@
   <footer>
     <div class="wrap small">
       © <span id="y"></span> SotaramAFL • sotaramafl.com
+      <div style="margin-top:10px;">
+        This site may use cookies and similar technologies for analytics and advertising.
+      </div>
     </div>
   </footer>
 
   <script>
     document.getElementById("y").textContent = new Date().getFullYear();
   </script>
+  <script src="jersey-renderer.js" defer></script>
+  <script src="news-feed.js" defer></script>
 </body>
 </html>
-
