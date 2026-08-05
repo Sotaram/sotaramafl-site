@@ -157,6 +157,61 @@
       box-shadow: 0 0 0 4px rgba(46,204,113,0.12);
     }
 
+    .heroLaunch{
+      width:min(720px, 100%);
+      margin:18px auto 0;
+      display:grid;
+      grid-template-columns:auto 1fr auto;
+      align-items:center;
+      gap:14px;
+      padding:12px 14px;
+      border:1px solid rgba(255,211,107,0.48);
+      border-radius:16px;
+      color:var(--text);
+      background:
+        radial-gradient(220px 100px at 0% 50%, rgba(255,211,107,0.18), transparent 72%),
+        linear-gradient(135deg, rgba(22,39,25,0.98), rgba(10,19,12,0.98));
+      box-shadow:0 14px 34px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.025) inset;
+      text-align:left;
+    }
+    .heroLaunchNew{
+      padding:7px 9px;
+      border-radius:9px;
+      color:#17200f;
+      background:linear-gradient(135deg, #ffe291, #8ff0a6);
+      box-shadow:0 0 24px rgba(255,211,107,0.24);
+      font-size:11px;
+      font-weight:950;
+      letter-spacing:0.1em;
+    }
+    .heroLaunchCopy{ display:flex; min-width:0; flex-direction:column; line-height:1.25; }
+    .heroLaunchCopy strong{ color:#fff4c7; font-size:18px; letter-spacing:-0.025em; }
+    .heroLaunchCopy small{ margin-top:3px; color:var(--muted); font-size:12px; }
+    .heroLaunchBtn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:44px;
+      padding:0 16px;
+      border:1px solid rgba(255,226,145,0.55);
+      border-radius:11px;
+      color:#102015;
+      background:linear-gradient(180deg, #a3f2b4, #61d983);
+      box-shadow:0 8px 20px rgba(0,0,0,0.24);
+      font-size:13px;
+      font-weight:900;
+      text-decoration:none;
+      white-space:nowrap;
+      transition:transform 160ms ease, box-shadow 160ms ease;
+    }
+    .heroLaunchBtn:hover{ transform:translateY(-2px); text-decoration:none; box-shadow:0 12px 26px rgba(0,0,0,0.3); }
+    .heroLaunchBtn:focus-visible{ outline:2px solid #ffe291; outline-offset:3px; }
+    @media (max-width:600px){
+      .heroLaunch{ grid-template-columns:auto 1fr; gap:10px; }
+      .heroLaunchBtn{ grid-column:1 / -1; width:100%; }
+      .heroLaunchCopy strong{ font-size:16px; }
+    }
+
     /* NEW: top section nav buttons */
     .topNav{
       margin-top: 14px;
@@ -676,6 +731,22 @@
       height:2px;
       background:linear-gradient(90deg, rgba(46,204,113,0.18), #8ff0a6, rgba(46,204,113,0.18));
     }
+    .appCard.isNew{ padding-top:36px; }
+    .newRibbon{
+      position:absolute;
+      top:0;
+      left:14px;
+      z-index:3;
+      padding:5px 12px 6px;
+      border-radius:0 0 9px 9px;
+      color:#17200f;
+      background:linear-gradient(135deg, #ffe291, #8ff0a6);
+      box-shadow:0 8px 22px rgba(0,0,0,0.3), 0 0 20px rgba(255,211,107,0.17);
+      font-size:10px;
+      font-weight:950;
+      letter-spacing:0.11em;
+      line-height:1;
+    }
     .appCardMedia{
       background:
         radial-gradient(280px 170px at 100% 0%, rgba(143,240,166,0.08), transparent 64%),
@@ -982,6 +1053,12 @@
           <span class="pill">Best 23 & depth</span>
         </div>
 
+        <div class="heroLaunch" aria-label="New app: Call the Count">
+          <span class="heroLaunchNew">NEW!</span>
+          <span class="heroLaunchCopy"><strong>Call the Count</strong><small>Build your live 3&ndash;2&ndash;1 Brownlow prediction card.</small></span>
+          <a class="heroLaunchBtn" href="https://brownlow-predictor.onrender.com" target="_blank" rel="noreferrer">Open the predictor &rarr;</a>
+        </div>
+
         <!-- NEW: quick-scroll buttons -->
         <nav class="topNav" aria-label="Page sections">
           <a class="navBtn" href="#apps">Apps ↓</a>
@@ -1028,7 +1105,8 @@
               </div>
             </div>
 
-            <div class='card appCard appCardGame'>
+            <div class='card appCard appCardGame isNew'>
+              <span class='newRibbon'>NEW!</span>
               <div class='appCardGameMark' aria-hidden='true'>
                 <svg viewBox='0 0 48 48'>
                   <line x1='4' y1='40' x2='44' y2='40'></line>
@@ -1042,7 +1120,8 @@
                 <a class='btn' href='https://worms-app.vercel.app' target='_blank' rel='noreferrer'>Open Worms &amp; Ladders &rarr;</a>
               </div>
             </div>
-            <div class="card appCard appCardCount">
+            <div class="card appCard appCardCount isNew">
+              <span class="newRibbon">NEW!</span>
               <div class="appCardCountMark" aria-hidden="true"><span>3</span><span>2</span><span>1</span></div>
               <span class="appCardBadge">Brownlow predictor</span>
               <h3>Call the Count</h3>
